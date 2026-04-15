@@ -3,9 +3,9 @@
 // KONFIGURASI DATABASE
 // =============================================
 define('DB_HOST', 'localhost');
-define('DB_USER', 'papy7652_papwensmyid');
+define('DB_USER', 'papy1362_papwensmyid');
 define('DB_PASS', 'VUqjwFArtB285XhNxRZc');
-define('DB_NAME', 'papy7652_papwens.my.id');
+define('DB_NAME', 'papy1362_papwens.my.id');
 
 // =============================================
 // KONFIGURASI ADMIN
