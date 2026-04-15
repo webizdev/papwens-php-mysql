@@ -5,7 +5,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     sendJSON(['error' => 'Method not allowed'], 405);
 }
 
-$uploadDir = __DIR__ . '/../../uploads/';
+// Fix path: api/ is inside public_html/api/, so uploads/ is one level up (../uploads/)
+$uploadDir = __DIR__ . '/../uploads/';
 if (!is_dir($uploadDir)) {
     mkdir($uploadDir, 0755, true);
 }
@@ -30,7 +31,7 @@ $filename = time() . '-' . mt_rand(100000, 999999) . '.' . $ext;
 $destination = $uploadDir . $filename;
 
 if (!move_uploaded_file($file['tmp_name'], $destination)) {
-    sendJSON(['error' => 'Failed to save file'], 500);
+    sendJSON(['error' => 'Failed to save file. Check folder permissions (chmod 755).', 'path' => $uploadDir], 500);
 }
 
 $url = '/uploads/' . $filename;
