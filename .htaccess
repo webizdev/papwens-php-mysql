@@ -1,0 +1,16 @@
+Options -Indexes
+RewriteEngine On
+
+# Handle CORS Preflight
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ - [R=204,L]
+
+# Route all /api/* requests to the PHP router
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+# Route all other requests to React's index.html (SPA routing)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteCond %{REQUEST_URI} !^/uploads/
+RewriteRule ^(.*)$ index.html [QSA,L]
