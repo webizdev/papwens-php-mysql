@@ -1,12 +1,11 @@
 <?php
 // =============================================
 // KONFIGURASI DATABASE
-// Sesuaikan dengan kredensial hosting Rumahweb
 // =============================================
 define('DB_HOST', 'localhost');
-define('DB_USER', 'your_db_user');       // Ganti dengan username database
-define('DB_PASS', 'your_db_password');   // Ganti dengan password database
-define('DB_NAME', 'your_db_name');       // Ganti dengan nama database
+define('DB_USER', 'papy7652_papwensmyid');
+define('DB_PASS', 'VUqjwFArtB285XhNxRZc');
+define('DB_NAME', 'papy7652_papwens.my.id');
 
 // =============================================
 // KONFIGURASI ADMIN
